@@ -51,7 +51,7 @@ Blackjack turns your G2 glasses into a discreet blackjack computer. Whether you'
 - **Frontend** — React 19, TypeScript, Tailwind CSS, Vite
 - **Glasses HUD** — Plain TypeScript + Even Hub SDK (`@evenrealities/even_hub_sdk ^0.0.10`)
 - **State Management** — Custom pub/sub store shared between Web UI and HUD
-- **Persistence** — Even Hub Bridge Local Storage (mirrors to `sessionStorage` for emulator)
+- **Persistence** — Even Hub Bridge Local Storage (`bridge.setLocalStorage` / `getLocalStorage`), with a `sessionStorage` fallback only if a bridge call throws
 - **Build & Pack** — Vite + `evenhub-cli` for `.ehpk` packaging
 
 ---
@@ -63,7 +63,7 @@ cd apps/blackjack
 npm install
 npm run dev        # Vite dev server at http://0.0.0.0:5173
 npm run qr         # QR code to scan with your iPhone
-npm run emulator   # Browser-based G2 simulator
+npm run emulator   # Even Hub simulator (desktop window) loading http://localhost:5173 — keep `npm run dev` running
 npm run build      # Production build
 npm run pack       # Build + package as blackjack.ehpk
 ```
